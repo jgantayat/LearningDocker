@@ -1,0 +1,7 @@
+FROM gcc:13
+WORKDIR /src
+COPY hello.c .
+RUN gcc -o hello hello.c
+CMD ["./hello"]
+
+
