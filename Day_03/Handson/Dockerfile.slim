@@ -1,0 +1,8 @@
+FROM gcc:13 AS builder
+WORKDIR /src
+COPY hello.c .
+RUN gcc -static -o hello hello.c
+
+FROM alpine:3.20
+COPY --from=builder /src/hello /hello 
+CMD ["/hello"]
